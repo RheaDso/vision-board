@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vision Board 2027</title>
+<meta name="description" content="My daily 2027 vision board: affirmations, habits, streaks and goals.">
+<meta name="theme-color" content="#141012">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vision 2027">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a phone-first daily app. One column, max 560px, three tabs on a fixed bottom bar. */
+:root{
+  --bg:#141012; --surface:#1e181b; --surface-2:#271f23; --line:#3a2e34;
+  --fg:#f5ede9; --muted:#ab989e; --blush:#f2a6bd; --blush-ink:#2a0f19; --gold:#dcb97f;
+  --display:"Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
+  --body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius:18px;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#faf5f3; --surface:#ffffff; --surface-2:#f4ecea; --line:#eadcdc;
+    --fg:#22181c; --muted:#7a666c; --blush:#c24b74; --blush-ink:#ffffff; --gold:#9a7436;
+    color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#faf5f3; --surface:#ffffff; --surface-2:#f4ecea; --line:#eadcdc;
+  --fg:#22181c; --muted:#7a666c; --blush:#c24b74; --blush-ink:#ffffff; --gold:#9a7436;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px)}
+html,body{background:var(--bg)}
+img{max-width:100%}
+[hidden]{display:none!important}
+body{margin:0;color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  -webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.app{max-width:560px;margin:0 auto;padding-block:8px calc(96px + env(safe-area-inset-bottom,0px))}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blush);outline-offset:2px;border-radius:8px}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px 10px}
+.brand{font-family:var(--display);font-style:italic;font-size:22px;letter-spacing:.01em;line-height:1}
+.brand b{font-style:normal;font-weight:600;color:var(--blush)}
+.chip-count{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);
+  border:1px solid var(--line);padding:6px 10px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h2.sec{font-family:var(--display);font-weight:500;font-size:24px;margin:0;text-wrap:balance}
+.stack{display:flex;flex-direction:column;gap:22px}
+.view[hidden]{display:none}
+
+/* Today */
+.date-line{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.date-line .day{font-family:var(--display);font-size:30px;line-height:1.1}
+.hero{background:var(--surface);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+.hero img{display:block;width:100%;height:240px;object-fit:cover}
+.hero .txt{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px}
+.hero q{font-family:var(--display);font-style:italic;font-size:26px;line-height:1.2;quotes:none;text-wrap:balance}
+.stats{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.ring{position:relative;width:92px;height:92px}
+.ring svg{width:92px;height:92px;transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.ring .num b{font-size:22px;line-height:1}
+.ring .num span{font-size:11px;color:var(--muted)}
+.side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.streak{display:flex;align-items:baseline;gap:8px}
+.streak b{font-family:var(--display);font-size:30px;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.streak span{color:var(--muted);font-size:13px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.week div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--muted)}
+.week i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:block;position:relative;overflow:hidden}
+.week i::after{content:"";position:absolute;inset:auto 0 0 0;height:var(--f,0%);background:var(--blush)}
+.week .is-today{color:var(--fg);font-weight:700}
+.week .is-today i{border-color:var(--blush)}
+
+.group{display:flex;flex-direction:column;gap:8px}
+.group-h{display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.habit{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--surface);
+  border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:56px;transition:background .15s,border-color .15s}
+.habit .box{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;transition:all .15s}
+.habit .box svg{width:14px;height:14px;opacity:0}
+.habit.done{background:var(--surface-2);border-color:transparent}
+.habit.done .box{background:var(--blush);border-color:var(--blush);color:var(--blush-ink)}
+.habit.done .box svg{opacity:1}
+.habit.done .t{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.habit .t{min-width:0;flex:1}
+.empty{color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:16px}
+.link{background:none;border:0;padding:0;color:var(--blush);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* Board */
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;margin-inline:-2px;padding-inline:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:none;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.masonry{columns:2;column-gap:10px}
+@media (min-width:520px){.masonry{columns:3}}
+.pin{break-inside:avoid;margin:0 0 10px;display:block;width:100%;padding:0;border:0;background:var(--surface);border-radius:14px;overflow:hidden;position:relative}
+.pin img{display:block;width:100%;height:auto}
+.pin .tag{position:absolute;left:8px;bottom:8px;background:rgba(20,16,18,.72);color:#f5ede9;font-size:11px;font-weight:600;padding:4px 8px;border-radius:999px;display:flex;gap:5px;align-items:center;backdrop-filter:blur(6px)}
+.board-hero{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+.board-hero img{display:block;width:100%;max-height:200px;object-fit:cover}
+.add-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:1.5px dashed var(--line);background:none;border-radius:14px;padding:14px;font-weight:600;color:var(--muted)}
+.note{font-size:13px;color:var(--muted)}
+
+/* Goals */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.heat{width:100%;height:auto;display:block}
+.legend{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);justify-content:flex-end}
+.legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.goal{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.goal:first-of-type{border-top:0}
+.goal .gt{flex:1;min-width:0}
+.goal .gt small{display:block;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:99px}
+.round{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);display:grid;place-items:center;flex:none;font-size:18px;line-height:1}
+.gcheck{width:30px;height:30px;border-radius:8px;border:2px solid var(--line);background:none;display:grid;place-items:center;flex:none}
+.gcheck svg{width:15px;height:15px;opacity:0}
+.gcheck[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.gcheck[aria-pressed="true"] svg{opacity:1}
+.goal.achieved .gt span{color:var(--muted);text-decoration:line-through}
+.del{background:none;border:0;color:var(--muted);font-size:12px;font-weight:600;padding:6px;flex:none}
+.del.arm{color:var(--blush)}
+form.add{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+form.add .row{display:flex;gap:8px;flex-wrap:wrap}
+form.add input,form.add select{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-width:0}
+form.add input[type=text]{flex:1 1 180px}
+form.add input[type=number]{width:96px}
+form.add select{flex:1 1 140px}
+.primary{background:var(--blush);color:var(--blush-ink);border:0;border-radius:12px;padding:11px 16px;font-weight:700}
+.hrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.hrow:first-of-type{border-top:0}
+.hrow span{flex:1;min-width:0}
+.sync{font-size:12px;color:var(--muted);text-align:center}
+
+/* Bottom bar */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  padding:8px max(16px, env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px))}
+nav.tabs .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px;border-radius:12px;color:var(--muted);text-decoration:none;font-size:11.5px;font-weight:600}
+nav.tabs a svg{width:22px;height:22px}
+nav.tabs a[aria-current="page"]{color:var(--blush)}
+
+/* Sheet */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:30}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:31;max-height:88vh;overflow:auto;background:var(--bg);border-radius:22px 22px 0 0;border-top:1px solid var(--line);
+  padding:12px max(16px, env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px))}
+.sheet .in{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.sheet .grab{width:40px;height:4px;border-radius:9px;background:var(--line);margin:0 auto}
+.sheet img{width:100%;max-height:50vh;object-fit:contain;border-radius:14px;background:var(--surface)}
+.sheet .cap{font-family:var(--display);font-style:italic;font-size:22px;line-height:1.25}
+.sheet-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.close{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">Vision Board <b>2027</b></div>
+    <div class="chip-count" id="count"></div>
+  </header>
+
+  <!-- TODAY -->
+  <section class="view stack" id="v-today" aria-label="Today">
+    <div class="date-line">
+      <div>
+        <div class="eyebrow" id="greet">Good morning</div>
+        <div class="day" id="dayname"></div>
+      </div>
+    </div>
+    <article class="hero">
+      <img id="heroImg" alt="Pin from your vision board" src="pins/p04.jpg">
+      <div class="txt">
+        <div class="eyebrow">Today's affirmation</div>
+        <q id="aff">2027 is my year.</q>
+      </div>
+    </article>
+    <div class="stats">
+      <div class="ring" aria-label="Today's progress">
+        <svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="40" fill="none" stroke="var(--line)" stroke-width="8"/><circle id="ringArc" cx="46" cy="46" r="40" fill="none" stroke="var(--blush)" stroke-width="8" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3" style="transition:stroke-dashoffset .4s"/></svg>
+        <div class="num"><b id="ringNum">0/0</b><span>done today</span></div>
+      </div>
+      <div class="side">
+        <div class="streak"><b id="streak">0</b><span id="streakLbl">day streak</span></div>
+        <div class="week" id="week"></div>
+      </div>
+    </div>
+    <div class="stack" id="habitList" style="gap:18px"></div>
+    <p class="note">A day counts toward your streak when you finish at least half of your habits. <button class="link" data-go="goals" data-focus="habits">Edit habits</button></p>
+  </section>
+
+  <!-- BOARD -->
+  <section class="view stack" id="v-board" aria-label="Board" hidden>
+    <div class="board-hero"><img src="pins/p07.jpg" alt="2027 is my year"></div>
+    <div class="chips" id="chips" role="toolbar" aria-label="Filter by goal area"></div>
+    <div class="masonry" id="masonry"></div>
+    <div id="addWrap">
+      <label class="add-btn" for="photoIn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        Add a photo to your board
+      </label>
+      <input type="file" id="photoIn" accept="image/*" hidden>
+    </div>
+    <p class="note">These are 25 pins from your Pinterest board. Add more from your phone's photos.</p>
+  </section>
+
+  <!-- GOALS -->
+  <section class="view stack" id="v-goals" aria-label="Goals" hidden>
+    <div class="card stack" style="gap:10px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+        <h2 class="sec">Your 2027</h2>
+        <span class="eyebrow" id="yearSum"></span>
+      </div>
+      <svg class="heat" id="heat" role="img" aria-label="Daily habit completion across 2027"></svg>
+      <div class="legend">Less <i style="background:var(--line)"></i><i style="background:var(--blush);opacity:.35"></i><i style="background:var(--blush);opacity:.65"></i><i style="background:var(--blush)"></i> More</div>
+    </div>
+
+    <div class="stack" style="gap:12px">
+      <h2 class="sec">Big goals</h2>
+      <div class="stack" id="goalList" style="gap:12px"></div>
+      <div class="card">
+        <div class="eyebrow">Add a goal</div>
+        <form class="add" id="goalForm">
+          <input type="text" id="goalText" placeholder="e.g. Run a 10K" required maxlength="80" aria-label="Goal">
+          <div class="row">
+            <select id="goalArea" aria-label="Goal area"></select>
+            <input type="number" id="goalTarget" min="1" max="1000" placeholder="Count" aria-label="Target count (optional)">
+            <button class="primary" type="submit">Add</button>
+          </div>
+          <span class="note">Add a count for goals you track by number, like books read.</span>
+        </form>
+      </div>
+    </div>
+
+    <div class="stack" style="gap:12px" id="habitsEdit">
+      <h2 class="sec">Daily habits</h2>
+      <div class="card">
+        <div id="habitRows"></div>
+        <form class="add" id="habitForm">
+          <div class="row">
+            <input type="text" id="habitText" placeholder="New daily habit" required maxlength="60" aria-label="Habit">
+            <select id="habitArea" aria-label="Habit area"></select>
+            <button class="primary" type="submit">Add</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="stack" style="gap:12px">
+      <h2 class="sec">Backup</h2>
+      <div class="card stack" style="gap:10px">
+        <p class="note" style="margin:0">Your progress is saved on this phone, in this browser. Save a backup now and then, and use it to move your board to a new phone.</p>
+        <div class="row" style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="primary" type="button" id="exportBtn">Save a backup</button>
+          <label class="close" for="importIn" style="cursor:pointer">Restore a backup</label>
+          <input type="file" id="importIn" accept="application/json,.json" hidden>
+        </div>
+      </div>
+    </div>
+    <p class="sync" id="sync">Saved on this device.</p>
+  </section>
+</div>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="in">
+    <a href="#today" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Today</a>
+    <a href="#board" data-tab="board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="8" height="11" rx="2"/><rect x="13" y="3" width="8" height="7" rx="2"/><rect x="3" y="16" width="8" height="5" rx="2"/><rect x="13" y="12" width="8" height="9" rx="2"/></svg>Board</a>
+    <a href="#goals" data-tab="goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>Goals</a>
+  </div>
+</nav>
+
+<div id="sheetWrap" hidden>
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Pin details"><div class="in" id="sheetIn"></div></div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+"use strict";
+var AREAS = {
+  glow:{n:"Glow up & style", c:"#f2a6bd"},
+  health:{n:"Health & fitness", c:"#9fd3aa"},
+  mind:{n:"Mind & reading", c:"#bba9ec"},
+  study:{n:"Studies", c:"#8fbbea"},
+  career:{n:"Career & money", c:"#dcb97f"},
+  travel:{n:"Travel", c:"#7fcad8"},
+  love:{n:"Love & friends", c:"#f2937c"},
+  home:{n:"Home & life", c:"#cbb59b"}
+};
+var AREA_KEYS = Object.keys(AREAS);
+var PINS = [
+  ["p00","glow","Clear skin, shiny hair, fit body, healthy mind"],
+  ["p01","mind","A stack of books to get through"],
+  ["p02","home","The keys to my own place"],
+  ["p03","health","Strong body, steady habits"],
+  ["p04","travel","Sunset above the clouds"],
+  ["p05","love","Healthy friendships"],
+  ["p06","glow","Gold, minimal, timeless"],
+  ["p08","love","Soft, steady love"],
+  ["p09","health","Healthy mind, healthy body, healthy soul"],
+  ["p10","glow","Effortless elegance"],
+  ["p11","glow","Cute fits for casual days"],
+  ["p12","study","100 out of 100"],
+  ["p13","travel","City lights from the window seat"],
+  ["p14","mind","Luckiest girl in the world"],
+  ["p15","career","I speak confidently"],
+  ["p16","home","Driving my own car"],
+  ["p17","glow","Street style, coffee in hand"],
+  ["p18","career","Trust the process"],
+  ["p19","career","City life I paid for myself"],
+  ["p20","love","Flowers for no reason"],
+  ["p21","career","I want it all. The career. The love. The life."],
+  ["p22","glow","Glowing skin"],
+  ["p23","travel","My winning season"],
+  ["p24","home","New tech, new setup"]
+];
+var AFFS = [
+  ["2027 is my year.","p04"],
+  ["I want it all: the career, the love, the life.","p21"],
+  ["I trust the process.","p18"],
+  ["I speak confidently.","p15"],
+  ["I am the luckiest girl in the world.","p14"],
+  ["This is my winning season.","p23"],
+  ["Clear skin, shiny hair, fit body, healthy mind.","p00"],
+  ["Healthy mind. Healthy body. Healthy soul.","p09"],
+  ["I keep healthy friendships close.","p05"],
+  ["100 out of 100 is my standard.","p12"],
+  ["I am building a home of my own.","p02"],
+  ["I read, I learn, I grow.","p01"],
+  ["I am in the driver's seat of my life.","p16"],
+  ["Strong body, steady habits.","p03"]
+];
+var DEFAULTS = {
+  habits:[
+    {id:"h1",t:"Skincare, morning and night",a:"glow"},
+    {id:"h2",t:"Drink 2 litres of water",a:"glow"},
+    {id:"h3",t:"Move for 30 minutes",a:"health"},
+    {id:"h4",t:"Read 10 pages",a:"mind"},
+    {id:"h5",t:"5 minutes of journaling or meditation",a:"mind"},
+    {id:"h6",t:"1 hour of focused study",a:"study"},
+    {id:"h7",t:"Practise speaking out loud for 5 minutes",a:"career"},
+    {id:"h8",t:"Log spending and save something",a:"career"},
+    {id:"h9",t:"Reach out to a friend or family",a:"love"},
+    {id:"h10",t:"Plan tomorrow and lay out an outfit",a:"home"}
+  ],
+  goals:[
+    {id:"g1",t:"Clear skin and shiny hair",a:"glow",target:0,count:0,done:false},
+    {id:"g2",t:"Work out 4 times a week, every week",a:"health",target:0,count:0,done:false},
+    {id:"g3",t:"Read 24 books",a:"mind",target:24,count:0,done:false},
+    {id:"g4",t:"Straight A's, 100/100 grades",a:"study",target:0,count:0,done:false},
+    {id:"g5",t:"Speak confidently in front of a crowd",a:"career",target:0,count:0,done:false},
+    {id:"g6",t:"Hit my savings goal",a:"career",target:0,count:0,done:false},
+    {id:"g7",t:"Take a trip abroad",a:"travel",target:0,count:0,done:false},
+    {id:"g8",t:"Keep close, healthy friendships",a:"love",target:0,count:0,done:false},
+    {id:"g9",t:"Drive my own car",a:"home",target:0,count:0,done:false},
+    {id:"g10",t:"Get the keys to my own place",a:"home",target:0,count:0,done:false},
+    {id:"g11",t:"Build a gold jewellery and capsule wardrobe",a:"glow",target:0,count:0,done:false}
+  ],
+  pins:[]
+};
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function $(id){return document.getElementById(id);}
+var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+/* ---------- dates ---------- */
+function key(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function today(){var d=new Date();d.setHours(0,0,0,0);return d;}
+function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x;}
+function dayIndex(d){return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);}
+
+/* ---------- state + storage ---------- */
+var settings = clone(DEFAULTS);
+var log = {};            // "YYYY-MM-DD" -> [habit ids]
+var LS = "vb2027.v1";
+try{ var cached = JSON.parse(localStorage.getItem(LS)||"null"); if(cached){ settings = normalize(cached.settings); log = cached.log||{}; } }catch(e){}
+function normalize(s){ var d=clone(DEFAULTS); if(!s||typeof s!=="object") return d;
+  return {habits:Array.isArray(s.habits)?s.habits:d.habits, goals:Array.isArray(s.goals)?s.goals:d.goals, pins:Array.isArray(s.pins)?s.pins:[]}; }
+function lsSave(){ try{ localStorage.setItem(LS, JSON.stringify({settings:settings,log:log})); }catch(e){} }
+
+/* Everything is saved in this browser: settings and ticks in localStorage, added photos in IndexedDB. */
+function monthId(k){ return "m"+k.slice(0,7); }
+function save(){ try{ localStorage.setItem(LS, JSON.stringify({settings:settings,log:log})); $("sync").textContent="Saved on this device."; }
+  catch(e){ $("sync").textContent="This browser's storage is full, so the last change may not be saved. Save a backup."; } }
+try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+
+var photoUrls={};   // asset id -> object URL
+var idb=null;
+function openIdb(){ if(idb) return idb; idb=new Promise(function(res,rej){ try{ var r=indexedDB.open("vb2027",1);
+  r.onupgradeneeded=function(){ r.result.createObjectStore("photos"); };
+  r.onsuccess=function(){ res(r.result); }; r.onerror=function(){ rej(r.error); }; }catch(e){ rej(e); } }); return idb; }
+function idbDo(mode, fn){ return openIdb().then(function(db){ return new Promise(function(res,rej){
+  var tx=db.transaction("photos",mode), st=tx.objectStore("photos"), out=fn(st);
+  tx.oncomplete=function(){ res(out&&out.result); }; tx.onerror=function(){ rej(tx.error); }; }); }); }
+function putPhoto(id, blob){ return idbDo("readwrite", function(st){ return st.put(blob,id); }); }
+function delPhoto(id){ if(photoUrls[id]){ URL.revokeObjectURL(photoUrls[id]); delete photoUrls[id]; } return idbDo("readwrite", function(st){ return st.delete(id); }).catch(function(){}); }
+function loadPhotos(){ var ids=settings.pins.map(function(p){return p.asset;}).filter(function(a){return a && !photoUrls[a];});
+  return Promise.all(ids.map(function(id){ return idbDo("readonly", function(st){ return st.get(id); }).then(function(b){ if(b) photoUrls[id]=URL.createObjectURL(b); }).catch(function(){}); })); }
+var assets={ upload:function(blob){ var id="ph"+Date.now().toString(36); return putPhoto(id,blob).then(function(){ photoUrls[id]=URL.createObjectURL(blob); return {id:id}; }); },
+  delete:function(id){ return delPhoto(id); } };
+function setSync(){}
+function connect(){ loadPhotos().then(function(){ renderBoard(); }); }
+var BLANK="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="4" height="5"><rect width="4" height="5" fill="#271f23"/></svg>');
+
+/* ---------- helpers ---------- */
+function doneOn(k){ var ids=log[k]||[]; return settings.habits.filter(function(h){return ids.indexOf(h.id)>=0;}).length; }
+function ratio(k){ var n=settings.habits.length; return n? Math.min(1, doneOn(k)/n) : 0; }
+function counts(k){ return ratio(k)>=0.5; }
+function streak(){ var d=today(), s=0; if(!counts(key(d))) d=addDays(d,-1);
+  while(counts(key(d)) && s<4000){ s++; d=addDays(d,-1); } return s; }
+function pinSrc(p){ return p.asset ? (photoUrls[p.asset]||BLANK) : "pins/"+p.id+".jpg"; }
+function allPins(){ return PINS.map(function(p){return {id:p[0],a:p[1],t:p[2]};}).concat(settings.pins.map(function(p){return {id:p.id,a:p.a,t:p.t||"",asset:p.asset,mine:true};})); }
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(function(){t.hidden=true;},2200); }
+function areaOptions(sel){ return AREA_KEYS.map(function(k){return '<option value="'+k+'"'+(k===sel?" selected":"")+'>'+esc(AREAS[k].n)+'</option>';}).join(""); }
+
+/* ---------- render: header ---------- */
+function renderHeader(){
+  var t=today(), y27=new Date(2027,0,1), el=$("count");
+  if(t<y27){ var n=Math.round((y27-t)/864e5); el.textContent = n+(n===1?" day":" days")+" to 2027"; }
+  else if(t.getFullYear()===2027){ var doy=Math.round((t-y27)/864e5)+1; el.textContent="Day "+doy+" of 365"; }
+  else el.textContent = String(t.getFullYear());
+}
+
+/* ---------- render: today ---------- */
+function renderToday(){
+  var t=today(), k=key(t), h=new Date().getHours();
+  $("greet").textContent = h<12?"Good morning":h<17?"Good afternoon":"Good evening";
+  $("dayname").textContent = t.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"});
+  var a=AFFS[dayIndex(t)%AFFS.length]; $("aff").textContent=a[0]; $("heroImg").src="pins/"+a[1]+".jpg";
+  var n=settings.habits.length, d=doneOn(k), C=251.3;
+  $("ringNum").textContent=d+"/"+n; $("ringArc").setAttribute("stroke-dashoffset", String(C-(n?C*d/n:0)));
+  var s=streak(); $("streak").textContent=s; $("streakLbl").textContent = s===1?"day streak":"day streak";
+  var w="", names=["S","M","T","W","T","F","S"];
+  for(var i=6;i>=0;i--){ var dd=addDays(t,-i), kk=key(dd);
+    w+='<div class="'+(i===0?"is-today":"")+'"><i style="--f:'+Math.round(ratio(kk)*100)+'%"></i>'+names[dd.getDay()]+'</div>'; }
+  $("week").innerHTML=w;
+  var ids=log[k]||[], html="";
+  if(!n){ html='<div class="empty">No daily habits yet. Add some under Goals.</div>'; }
+  AREA_KEYS.forEach(function(ak){
+    var hs=settings.habits.filter(function(x){return x.a===ak;}); if(!hs.length) return;
+    html+='<div class="group"><div class="group-h"><span class="dot" style="--c:'+AREAS[ak].c+'"></span><span class="eyebrow">'+esc(AREAS[ak].n)+'</span></div>';
+    hs.forEach(function(x){ var on=ids.indexOf(x.id)>=0;
+      html+='<button class="habit'+(on?" done":"")+'" data-habit="'+esc(x.id)+'" aria-pressed="'+on+'"><span class="box">'+CHECK+'</span><span class="t">'+esc(x.t)+'</span></button>'; });
+    html+='</div>'; });
+  $("habitList").innerHTML=html;
+}
+function toggleHabit(id){
+  var k=key(today()), ids=(log[k]||[]).slice(), i=ids.indexOf(id), before=counts(k);
+  if(i>=0) ids.splice(i,1); else ids.push(id);
+  log[k]=ids; save(monthId(k));
+  renderToday(); renderGoals();
+  if(!before && counts(k)) toast("Today counts. Streak: "+streak()+(streak()===1?" day":" days"));
+  else if(doneOn(k)===settings.habits.length && i<0) toast("Every habit done today");
+  if(!$("sheetWrap").hidden && openPinId) openPin(openPinId);
+}
+
+/* ---------- render: board ---------- */
+var filter="all", openPinId=null;
+function renderBoard(){
+  var ch='<button class="chip" data-filter="all" aria-pressed="'+(filter==="all")+'">All</button>';
+  AREA_KEYS.forEach(function(k){ ch+='<button class="chip" data-filter="'+k+'" aria-pressed="'+(filter===k)+'"><span class="dot" style="--c:'+AREAS[k].c+'"></span>'+esc(AREAS[k].n)+'</button>'; });
+  $("chips").innerHTML=ch;
+  var pins=allPins().filter(function(p){return filter==="all"||p.a===filter;}), m="";
+  pins.forEach(function(p){ m+='<button class="pin" data-pin="'+esc(p.id)+'"><img loading="lazy" src="'+pinSrc(p)+'" alt="'+esc(p.t||AREAS[p.a].n)+'"><span class="tag"><span class="dot" style="--c:'+AREAS[p.a].c+'"></span>'+esc(AREAS[p.a].n)+'</span></button>'; });
+  $("masonry").innerHTML = m || '<div class="empty">No pins in this area yet.</div>';
+}
+function openPin(id){
+  var p=allPins().filter(function(x){return x.id===id;})[0]; if(!p) return; openPinId=id;
+  var k=key(today()), ids=log[k]||[];
+  var hs=settings.habits.filter(function(h){return h.a===p.a;}), gs=settings.goals.filter(function(g){return g.a===p.a;});
+  var h='<div class="grab"></div><div class="sheet-top"><span class="eyebrow"><span class="dot" style="--c:'+AREAS[p.a].c+';display:inline-block;margin-right:6px"></span>'+esc(AREAS[p.a].n)+'</span><button class="close" data-close>Close</button></div>';
+  h+='<img src="'+pinSrc(p)+'" alt="">';
+  if(p.mine){
+    h+='<form class="add" id="pinEdit" style="margin:0"><div class="row"><input type="text" id="pinCap" maxlength="80" placeholder="What does this picture mean to you?" value="'+esc(p.t)+'" aria-label="Caption"><select id="pinArea" aria-label="Area">'+areaOptions(p.a)+'</select><button class="primary" type="submit">Save</button></div></form>';
+  } else if(p.t){ h+='<div class="cap">'+esc(p.t)+'</div>'; }
+  h+='<div class="group"><div class="eyebrow">Today, for this goal</div>';
+  if(hs.length) hs.forEach(function(x){ var on=ids.indexOf(x.id)>=0;
+    h+='<button class="habit'+(on?" done":"")+'" data-habit="'+esc(x.id)+'" aria-pressed="'+on+'"><span class="box">'+CHECK+'</span><span class="t">'+esc(x.t)+'</span></button>'; });
+  else h+='<div class="empty">No daily habit for this area yet.</div>';
+  h+='</div>';
+  if(gs.length){ h+='<div class="group"><div class="eyebrow">2027 goals</div><div class="card" style="padding:4px 16px">'+gs.map(goalRow).join("")+'</div></div>'; }
+  if(p.mine) h+='<button class="del" data-delpin="'+esc(p.id)+'" style="align-self:center">Remove from board</button>';
+  $("sheetIn").innerHTML=h; $("sheetWrap").hidden=false;
+}
+function closeSheet(){ $("sheetWrap").hidden=true; openPinId=null; }
+
+/* ---------- render: goals ---------- */
+function goalRow(g){
+  var right="", sub="";
+  if(g.target>0){
+    var pct=Math.min(100,Math.round(100*g.count/g.target));
+    sub='<small>'+g.count+' of '+g.target+'</small><div class="bar"><i style="width:'+pct+'%"></i></div>';
+    right='<button class="round" data-dec="'+esc(g.id)+'" aria-label="Minus one">&minus;</button><button class="round" data-inc="'+esc(g.id)+'" aria-label="Plus one">+</button>';
+  }
+  var achieved = g.target>0 ? g.count>=g.target : g.done;
+  var lead = g.target>0 ? "" : '<button class="gcheck" data-gtoggle="'+esc(g.id)+'" aria-pressed="'+!!g.done+'" aria-label="Mark achieved">'+CHECK+'</button>';
+  return '<div class="goal'+(achieved?" achieved":"")+'">'+lead+'<div class="gt"><span>'+esc(g.t)+'</span>'+sub+'</div>'+right+'<button class="del" data-delgoal="'+esc(g.id)+'" aria-label="Remove goal">Remove</button></div>';
+}
+function renderHeat(){
+  var y27=new Date(2027,0,1), off=(y27.getDay()+6)%7, cell=11, gap=2, top=14, W=53*(cell+gap), H=top+7*(cell+gap);
+  var svg=$("heat"); svg.setAttribute("viewBox","0 0 "+W+" "+H);
+  var s="", months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], tk=key(today()), total=0, good=0;
+  for(var i=0;i<365;i++){
+    var d=addDays(y27,i), col=Math.floor((i+off)/7), row=(i+off)%7, k=key(d), r=ratio(k);
+    if(d.getDate()===1) s+='<text x="'+(col*(cell+gap))+'" y="9" font-size="9" fill="var(--muted)" font-family="Manrope, sans-serif">'+months[d.getMonth()]+'</text>';
+    var fill = r===0 ? 'fill="var(--line)"' : 'fill="var(--blush)" fill-opacity="'+(r<0.34?0.35:r<0.67?0.65:1)+'"';
+    s+='<rect x="'+(col*(cell+gap))+'" y="'+(top+row*(cell+gap))+'" width="'+cell+'" height="'+cell+'" rx="2.5" '+fill+(k===tk?' stroke="var(--fg)" stroke-width="1.5"':'')+'><title>'+k+'</title></rect>';
+    if(r>0) total++; if(r>=0.5) good++;
+  }
+  svg.innerHTML=s;
+  $("yearSum").textContent = today()<y27 ? "Starts 1 January" : good+" strong days";
+}
+function renderGoals(){
+  renderHeat();
+  var html="";
+  AREA_KEYS.forEach(function(ak){
+    var gs=settings.goals.filter(function(g){return g.a===ak;}); if(!gs.length) return;
+    html+='<div class="card" style="padding:12px 16px"><div class="group-h" style="margin-bottom:2px"><span class="dot" style="--c:'+AREAS[ak].c+'"></span><span class="eyebrow">'+esc(AREAS[ak].n)+'</span></div>'+gs.map(goalRow).join("")+'</div>';
+  });
+  $("goalList").innerHTML = html || '<div class="empty">No goals yet. Add your first one below.</div>';
+  $("habitRows").innerHTML = settings.habits.map(function(h){
+    return '<div class="hrow"><span class="dot" style="--c:'+AREAS[h.a].c+'"></span><span>'+esc(h.t)+'</span><button class="del" data-delhabit="'+esc(h.id)+'">Remove</button></div>'; }).join("") || '<p class="note" style="margin:0">No habits yet.</p>';
+}
+function fillSelects(){ $("goalArea").innerHTML=areaOptions("mind"); $("habitArea").innerHTML=areaOptions("health"); }
+
+/* ---------- tabs ---------- */
+var TABS=["today","board","goals"];
+function route(){
+  var h=(location.hash||"").slice(1); if(TABS.indexOf(h)<0) h="today";
+  TABS.forEach(function(t){ $("v-"+t).hidden = t!==h; });
+  document.querySelectorAll("nav.tabs a").forEach(function(a){ if(a.dataset.tab===h) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  window.scrollTo(0,0);
+}
+function renderAll(){ renderHeader(); renderToday(); renderBoard(); renderGoals(); if(openPinId && !$("sheetWrap").hidden) openPin(openPinId); }
+
+/* ---------- events ---------- */
+function goal(id){ return settings.goals.filter(function(g){return g.id===id;})[0]; }
+function armDelete(btn, fn){
+  if(btn.classList.contains("arm")){ fn(); return; }
+  var old=btn.textContent; btn.classList.add("arm"); btn.textContent="Tap again to remove";
+  setTimeout(function(){ if(btn.isConnected){ btn.classList.remove("arm"); btn.textContent=old; } },3000);
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button,[data-close]"); if(!b) return;
+  var d=b.dataset;
+  if(d.habit){ toggleHabit(d.habit); return; }
+  if(d.filter){ filter=d.filter; renderBoard(); return; }
+  if(d.pin){ openPin(d.pin); return; }
+  if(d.close!==undefined){ closeSheet(); return; }
+  if(d.go){ location.hash=d.go; if(d.focus) setTimeout(function(){ $("habitsEdit").scrollIntoView({behavior:"smooth"}); },50); return; }
+  if(d.gtoggle){ var g=goal(d.gtoggle); g.done=!g.done; save("settings"); renderGoals(); if(openPinId) openPin(openPinId); if(g.done) toast("Goal achieved. Well done."); return; }
+  if(d.inc||d.dec){ var g2=goal(d.inc||d.dec); g2.count=Math.max(0,(g2.count||0)+(d.inc?1:-1)); save("settings"); renderGoals(); if(openPinId) openPin(openPinId); if(d.inc && g2.count===g2.target) toast("Goal reached: "+g2.t); return; }
+  if(d.delgoal){ armDelete(b,function(){ settings.goals=settings.goals.filter(function(g){return g.id!==d.delgoal;}); save("settings"); renderGoals(); if(openPinId) openPin(openPinId); }); return; }
+  if(d.delhabit){ armDelete(b,function(){ settings.habits=settings.habits.filter(function(h){return h.id!==d.delhabit;}); save("settings"); renderToday(); renderGoals(); }); return; }
+  if(d.delpin){ armDelete(b,function(){ var p=settings.pins.filter(function(x){return x.id===d.delpin;})[0];
+      settings.pins=settings.pins.filter(function(x){return x.id!==d.delpin;}); save("settings"); closeSheet(); renderBoard();
+      if(p&&p.asset&&assets) assets.delete(p.asset).catch(function(){}); toast("Removed from your board"); }); return; }
+});
+$("scrim").addEventListener("click",closeSheet);
+document.addEventListener("keydown",function(e){ if(e.key==="Escape" && !$("sheetWrap").hidden) closeSheet(); });
+document.addEventListener("submit",function(e){
+  e.preventDefault(); var f=e.target, uid="x"+Date.now().toString(36);
+  if(f.id==="goalForm"){ var t=$("goalText").value.trim(); if(!t) return; var n=parseInt($("goalTarget").value,10);
+    settings.goals.push({id:"g"+uid,t:t,a:$("goalArea").value,target:n>0?n:0,count:0,done:false}); save("settings");
+    $("goalText").value=""; $("goalTarget").value=""; renderGoals(); toast("Goal added"); }
+  if(f.id==="habitForm"){ var t2=$("habitText").value.trim(); if(!t2) return;
+    settings.habits.push({id:"h"+uid,t:t2,a:$("habitArea").value}); save("settings");
+    $("habitText").value=""; renderToday(); renderGoals(); toast("Habit added to Today"); }
+  if(f.id==="pinEdit" && openPinId){ var p=settings.pins.filter(function(x){return x.id===openPinId;})[0]; if(p){ p.t=$("pinCap").value.trim(); p.a=$("pinArea").value; save("settings"); renderBoard(); openPin(p.id); toast("Saved"); } }
+});
+$("photoIn").addEventListener("change",function(){
+  var file=this.files&&this.files[0]; this.value=""; if(!file||!assets) return;
+  toast("Adding photo…");
+  shrink(file).then(function(blob){ return assets.upload(blob); }).then(function(r){
+    var p={id:"u"+Date.now().toString(36),asset:r.id,a:filter==="all"?"glow":filter,t:""};
+    settings.pins.push(p); save("settings"); renderBoard(); openPin(p.id); toast("Added. Pick its goal area below.");
+  }).catch(function(e){ toast(e&&e.message?e.message:"That photo couldn't be added. Try a smaller image."); });
+});
+function shrink(file){
+  if(!window.createImageBitmap) return Promise.resolve(file);
+  return createImageBitmap(file).then(function(bm){
+    var max=1200, sc=Math.min(1,max/Math.max(bm.width,bm.height)), c=document.createElement("canvas");
+    c.width=Math.round(bm.width*sc); c.height=Math.round(bm.height*sc); c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
+    return new Promise(function(res){ c.toBlob(function(b){ res(b||file); },"image/jpeg",0.85); });
+  }).catch(function(){ return file; });
+}
+window.addEventListener("hashchange",route);
+document.addEventListener("visibilitychange",function(){ if(!document.hidden) renderAll(); });
+
+$("exportBtn").addEventListener("click",function(){
+  var blob=new Blob([JSON.stringify({app:"vision-board-2027",saved:new Date().toISOString(),settings:settings,log:log},null,1)],{type:"application/json"});
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="vision-board-2027-backup-"+key(today())+".json";
+  document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1000);
+  toast("Backup saved. Added photos aren't included.");
+});
+$("importIn").addEventListener("change",function(){
+  var file=this.files&&this.files[0]; this.value=""; if(!file) return;
+  file.text().then(function(txt){ var d=JSON.parse(txt);
+    if(!d||d.app!=="vision-board-2027"||!d.settings) throw new Error("bad");
+    settings=normalize(d.settings); log=d.log||{}; save(); renderAll(); toast("Backup restored");
+  }).catch(function(){ toast("That file isn't a Vision Board backup."); });
+});
+if("serviceWorker" in navigator && location.protocol==="https:"){ navigator.serviceWorker.register("sw.js").catch(function(){}); }
+
+fillSelects(); route(); renderAll(); connect();
+})();
+</script>
+</body>
+</html>
